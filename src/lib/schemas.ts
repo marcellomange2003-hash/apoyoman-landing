@@ -1,0 +1,14 @@
+import { z } from "zod";
+
+export const contactSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  company: z.string().min(1, "Company is required"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z.string().optional(),
+  subject: z.enum(["workforce", "partnership", "general", "other"], {
+    error: "Please select a subject",
+  }),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
+
+export type ContactSchemaType = z.infer<typeof contactSchema>;
